@@ -104,6 +104,10 @@ footer p{max-width:62ch;margin:0 auto}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);visibility:hidden;background:#fff;color:#14232b;border-radius:999px;padding:8px 10px 8px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .25s,visibility .25s;z-index:6;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #toast button{min-height:40px;padding:6px 14px}
+#seal{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(4,18,27,.9);padding:16px}
+.env1{position:relative;background:var(--paper);color:var(--pin);border-radius:8px;padding:36px 24px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.env1 b{display:block;font:400 34px/1.1 Lobster,cursive}
+.env1 p{margin:10px 0 18px}
 @media(prefers-reduced-motion:reduce){#snow{display:none}.glow{animation:none}#toast{transition:none}}
 </style>
 </head>
@@ -170,6 +174,7 @@ footer p{max-width:62ch;margin:0 auto}
 
 <footer><p>Письмо получит только Дед Мороз. Telegram сам подпишет, что оно от тебя.</p></footer>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="seal" hidden><div class="env1"><div class="stripes"></div><b>Конверт запечатан</b><p>Отправляю письмо Деду Морозу…</p><button id="sealBtn" class="big" type="button">Отправить письмо</button></div></div>
 
 <script>
 {
@@ -180,6 +185,10 @@ const KEY='dm-letter-v1',MAXI=25,MAXB=4096;
 const tg=window.Telegram&&window.Telegram.WebApp;
 const inTg=!!(tg&&tg.platform&&tg.platform!=='unknown');
 const CS=tg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
+const sp=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'');
+const sendMode=location.hash==='#send';
+const groupMode=inTg&&!sendMode&&/^[A-Za-z0-9_]{5,32}$/.test(sp);
+const BOT=groupMode?sp:'',PKEY='dm-pending';
 const fmtN=n=>Number(n).toLocaleString('ru-RU');
 const fmtD=t=>t?new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
 const rid=()=>Math.random().toString(36).slice(2,8);
@@ -218,10 +227,11 @@ function fillInputs(){$('#txt').value=st.text||'';$('#sign').value=st.sign||'';$
 function status(msg){
   const s=$('#status'),b=$('#send');
   const n=bytes(payload()),pct=Math.round(n/MAXB*100);
-  b.textContent=st.sent?'Отправить изменения':'Отправить Деду Морозу';
+  b.textContent=groupMode?'Запечатать и отправить':st.sent?'Отправить изменения':'Отправить Деду Морозу';
   let t;
   if(msg)t=msg;
   else if(!inTg)t='Это письмо открывается в Telegram: напиши боту Деда Мороза и нажми кнопку «Письмо Деду Морозу» внизу чата.';
+  else if(groupMode)t='Допиши письмо и нажми «Запечатать и отправить». Потом Telegram откроет чат с почтальоном — там останется одно касание.';
   else if(st.sent&&!dirty)t='Письмо у Деда Мороза · '+fmtD(st.sent)+'. Можно поправить и отправить заново.';
   else if(st.sent)t='Есть изменения — отправь ещё раз, Дед Мороз получит новую версию.';
   else t='Допиши письмо и нажми «Отправить».';
@@ -271,11 +281,36 @@ $('#send').addEventListener('click',()=>{
   if(!st.text.trim()&&!st.items.length){toast('Письмо пустое — напиши пару слов или добавь подарок');return}
   const p=payload();
   if(bytes(p)>MAXB){status();toast('Письмо не влезает в конверт — сократи его');return}
+  if(groupMode)seal(p);else deliver(p);
+});
+function deliver(p){
   st.sent=Date.now();dirty=false;persist();
   try{if(CS)CS.setItem(KEY,JSON.stringify({st,dirty}),()=>{})}catch(e){}
   try{haptic('medium');tg.sendData(p)}catch(e){}
   setTimeout(()=>{st.sent=0;dirty=true;persist();status('Не получилось отправить отсюда. Закрой это окно и открой письмо кнопкой «Письмо Деду Морозу» внизу чата с ботом — оттуда оно точно дойдёт.')},2500);
-});
+}
+function seal(p){
+  try{localStorage.setItem(PKEY,p)}catch(e){}
+  $('#send').disabled=true;haptic('medium');
+  status('Конверт запечатан! Открываю чат с почтальоном — там нажми «📮 Отправить письмо» внизу.');
+  let gone=false;
+  const go=()=>{if(gone)return;gone=true;try{tg.openTelegramLink('https://t.me/'+BOT+'?start=send')}catch(e){}setTimeout(()=>{try{tg.close()}catch(e){}},800)};
+  if(CS){try{CS.setItem(PKEY,p,()=>go())}catch(e){go()}setTimeout(go,1500)}else go();
+}
+function sendPending(){
+  const finish=v=>{
+    if(!v){status('Запечатанного конверта не нашлось — допиши письмо здесь и нажми «Отправить».');return}
+    $('#seal').hidden=false;
+    let fired=false;
+    const fire=()=>{if(fired)return;fired=true;try{localStorage.removeItem(PKEY)}catch(e){}try{if(CS)CS.removeItem(PKEY,()=>{})}catch(e){}st.sent=Date.now();dirty=false;persist();try{tg.sendData(v)}catch(e){}setTimeout(()=>{fired=false},2500)};
+    $('#sealBtn').addEventListener('click',fire);setTimeout(fire,500);
+  };
+  let local=null;try{local=localStorage.getItem(PKEY)}catch(e){}
+  if(!CS){finish(local);return}
+  let done=false;
+  try{CS.getItem(PKEY,(err,v)=>{if(done)return;done=true;finish((!err&&v)||local)})}catch(e){done=true;finish(local)}
+  setTimeout(()=>{if(!done){done=true;finish(local)}},2500);
+}
 
 const COLS=['#ff5a5f','#ffd166','#5ee37a','#5cc8ff','#ff8ad8'];
 const qp=(t,a,b,c)=>(1-t)**2*a+2*(1-t)*t*b+t*t*c;
@@ -303,6 +338,7 @@ function apply(x){if(!x)return;st={...st,...x.st,items:clean(x.st.items)};dirty=
 if(tg){try{tg.ready();tg.expand();if(v61){tg.setHeaderColor('#04121b');tg.setBackgroundColor('#0b2530')}}catch(e){}}
 let local=null;try{local=restore(localStorage.getItem(KEY))}catch(e){}
 apply(local);fillInputs();renderBoard();decor();status();
+if(sendMode&&inTg)sendPending();
 if(CS){try{CS.getItem(KEY,(err,v)=>{const c=err?null:restore(v);if(c&&(c.st.edited||0)>((local&&local.st.edited)||0)&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT')apply(c)})}catch(e){}}
 }
 </script>
