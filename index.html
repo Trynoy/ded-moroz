@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Письмо Деду Морозу</title>
+<title>Новогодний вишлист</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Marck+Script&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b2530;--bg2:#0f2f3c;--deep:#06202b;--ink:#eef4f7;--mut:#a9bfca;--line:#21414e;--red:#e5383b;--paper:#fbf5e9;--pin:#2a2320;--s:#ff5a5f;--a:#f4ad3d;--b:#4cc27c;--c:#6cb8f0}
+:root{color-scheme:dark;--bg:#0b2530;--bg2:#0f2f3c;--deep:#06202b;--ink:#eef4f7;--mut:#a9bfca;--line:#21414e;--red:#e5383b;--paper:#fbf5e9;--pin:#2a2320}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
-input,textarea,button{font:inherit;font-size:16px}
+input,button{font:inherit;font-size:16px}
 button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:500;cursor:pointer}
-button:disabled{opacity:.55;cursor:default}
+button:disabled{opacity:.45;cursor:default}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 :focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 
@@ -37,63 +37,33 @@ h1{font:400 clamp(38px,8vw,60px)/1.05 Lobster,cursive;margin:0 0 12px;color:#fff
 @keyframes tw{50%{opacity:.2}}
 
 .band{position:relative;z-index:2;padding:clamp(20px,4vw,48px) max(16px,4vw)}
-.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;max-width:1240px;margin:0 auto;align-items:start}
-@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
-
-.paper{position:relative;background:var(--paper);color:var(--pin);border-radius:6px;padding:34px clamp(16px,3vw,32px) 24px;box-shadow:0 20px 44px rgba(0,0,0,.4);transform:rotate(-.6deg)}
-.stripes{position:absolute;left:0;right:0;top:0;height:10px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,#e5383b 0 16px,#fff 16px 26px,#2f8f5b 26px 42px,#fff 42px 52px)}
-.lbl{display:block;font:400 28px/1.2 "Marck Script",cursive;margin-bottom:8px}
-#txt{display:block;width:100%;border:0;background:transparent repeating-linear-gradient(transparent 0 33px,#dccfb9 33px 34px);font:400 22px/34px "Marck Script",cursive;color:var(--pin);resize:vertical;min-height:238px;padding:0}
-#txt::placeholder,#sign::placeholder{color:#a39684}
-.signrow{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-top:14px;font:400 22px/1.2 "Marck Script",cursive;flex-wrap:wrap}
-#sign{font:400 24px/1.2 "Marck Script",cursive;border:0;border-bottom:2px solid #cbbca2;background:transparent;color:var(--pin);padding:6px 4px;min-height:44px;width:min(240px,100%)}
-
-.wish{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.wish{max-width:760px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 h2{font:700 22px/1.2 Rubik,sans-serif;margin:0 0 4px}
+#count{color:var(--mut);font-size:14px}
 .wish>p{margin:0 0 14px;color:var(--mut);font-size:15px}
 .add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,.9fr);gap:8px}
 .add .full{grid-column:1/-1}
 @media(max-width:560px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add #fName{grid-column:1/-1}}
 .add input{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);width:100%}
 .add input::placeholder{color:#7f99a6}
-.tsel{border:0;padding:0;margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.tsel legend{font-size:14px;color:var(--mut);margin-bottom:6px;padding:0}
-.tsel label{position:relative}
-.tsel input{position:absolute;opacity:0;width:1px;height:1px}
-.tsel span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);cursor:pointer}
-.tsel span b{color:var(--tc)}
-.tsel input:checked+span{background:var(--tc);border-color:var(--tc);color:#08141a}
-.tsel input:checked+span b{color:#08141a}
-.tsel input:focus-visible+span{outline:3px solid #ffd166;outline-offset:2px}
 .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hint{margin:0;color:#ffb4a8;font-size:14px}
 
-.board{display:grid;gap:8px;margin-top:16px}
-.tier{display:grid;grid-template-columns:88px minmax(0,1fr);background:#08222d;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.tier[data-t=S]{--tc:var(--s)}.tier[data-t=A]{--tc:var(--a)}.tier[data-t=B]{--tc:var(--b)}.tier[data-t=C]{--tc:var(--c)}
-.tier.over{outline:2px dashed var(--tc);outline-offset:-2px}
-.tl{background:var(--tc);color:#08141a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;text-align:center}
-.tl b{font:700 30px/1 Rubik,sans-serif}
-.tl span{font-size:13px;line-height:1.2;font-weight:500;margin-top:4px}
-.its{list-style:none;margin:0;padding:8px;display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start}
-.tag{position:relative;background:var(--paper);color:var(--pin);border-radius:10px;padding:9px 12px 10px;display:flex;flex-direction:column;gap:3px;flex:1 1 190px;max-width:100%}
-.tag::before{content:"";position:absolute;right:11px;top:11px;width:9px;height:9px;border-radius:50%;background:#08222d;box-shadow:inset 0 0 0 2px #cbbca2}
-.tag[draggable=true]{cursor:grab}
-.nm{font-weight:700;overflow-wrap:anywhere;padding-right:20px;line-height:1.3}
+.board{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.tag{position:relative;background:var(--paper);color:var(--pin);border-radius:10px;padding:12px 14px 12px 12px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.tag::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:10px 0 0 10px;background:repeating-linear-gradient(180deg,#e5383b 0 10px,#fff 10px 16px,#2f8f5b 16px 26px,#fff 26px 32px)}
+.num{grid-row:1/span 4;align-self:start;width:34px;height:34px;border-radius:50%;background:#e5383b;color:#fff;display:grid;place-items:center;font-weight:700;margin-top:1px}
+.nm{font-weight:700;overflow-wrap:anywhere;line-height:1.3;padding-top:5px}
 .meta{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+.meta:empty{display:none}
 .meta a{color:#b3261e;font-weight:500}
 .note{font-size:14px;color:#5e5249;overflow-wrap:anywhere}
-.ctl{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.ctl{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .ctl button{min-height:44px;min-width:44px;padding:6px 12px;background:#efe5d2;color:var(--pin);font-size:14px}
-.empty{color:var(--mut);font-size:14px;align-self:center;padding:8px}
-@media(max-width:480px){.tier{grid-template-columns:66px minmax(0,1fr)}.tl b{font-size:26px}}
+.empty{color:var(--mut);font-size:15px;padding:18px 8px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 
-.santa{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:#08222d;border:1px solid var(--line);cursor:pointer}
-.santa input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red);flex:none}
-.santa span{font-size:15px}
-.santa small{display:block;color:var(--mut);font-size:14px}
-
-.sendbar{max-width:1240px;margin:24px auto 0;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.sendbar{max-width:760px;margin:20px auto 0;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
 .big{font-size:18px;padding:14px 28px;border-radius:999px;box-shadow:0 10px 28px rgba(229,56,59,.35)}
 #status{margin:0;color:var(--mut);max-width:62ch;flex:1 1 260px}
 #room{display:block;font-size:14px;color:var(--mut)}
@@ -106,6 +76,7 @@ footer p{max-width:62ch;margin:0 auto}
 #toast button{min-height:40px;padding:6px 14px}
 #seal{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(4,18,27,.9);padding:16px}
 .env1{position:relative;background:var(--paper);color:var(--pin);border-radius:8px;padding:36px 24px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.stripes{position:absolute;left:0;right:0;top:0;height:10px;border-radius:8px 8px 0 0;background:repeating-linear-gradient(135deg,#e5383b 0 16px,#fff 16px 26px,#2f8f5b 26px 42px,#fff 42px 52px)}
 .env1 b{display:block;font:400 34px/1.1 Lobster,cursive}
 .env1 p{margin:10px 0 18px}
 @media(prefers-reduced-motion:reduce){#snow{display:none}.glow{animation:none}#toast{transition:none}}
@@ -117,8 +88,8 @@ footer p{max-width:62ch;margin:0 auto}
   <div class="moon"></div>
   <svg id="gar" aria-hidden="true"></svg>
   <div class="htxt">
-    <h1>Письмо Деду Морозу</h1>
-    <p>Напиши пару тёплых слов и собери тирлист подарков: от мечты до приятной мелочи. Можно с артикулами Wildberries.</p>
+    <h1>Новогодний вишлист</h1>
+    <p>Напиши, что хочешь получить на Новый год, — можно с артикулами Wildberries. Вишлист увидят все в группе, а кто что тебе дарит, останется секретом.</p>
   </div>
   <svg class="firs" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -141,106 +112,102 @@ footer p{max-width:62ch;margin:0 auto}
 <div id="snow" aria-hidden="true"></div>
 
 <main class="band">
-  <div class="grid">
-    <section class="paper" aria-label="Письмо">
-      <div class="stripes"></div>
-      <label for="txt" class="lbl">Дорогой Дедушка Мороз!</label>
-      <textarea id="txt" rows="7" maxlength="1200" placeholder="В этом году я вёл себя почти хорошо…"></textarea>
-      <div class="signrow"><label for="sign">С любовью,</label><input id="sign" maxlength="60" placeholder="подпись" autocomplete="nickname"></div>
-    </section>
-
-    <section class="wish" aria-label="Тирлист подарков">
-      <h2>Тирлист подарков</h2>
-      <p>S — мечта, C — приятная мелочь. Перетаскивай подарки между рядами или жми стрелки.</p>
-      <form id="f" class="add" novalidate>
-        <input id="fName" maxlength="80" placeholder="Что хочешь? Например, наушники" aria-label="Название подарка">
-        <input id="fRef" placeholder="Артикул WB или ссылка" aria-label="Артикул Wildberries или ссылка">
-        <input id="fPrice" inputmode="numeric" placeholder="Цена, ₽" aria-label="Примерная цена в рублях">
-        <input id="fNote" class="full" maxlength="80" placeholder="Размер, цвет, любое уточнение" aria-label="Уточнение">
-        <fieldset class="tsel full"><legend>Куда в тирлист</legend>
-          <label><input type="radio" name="tier" value="S"><span style="--tc:var(--s)"><b>S</b> Мечта</span></label>
-          <label><input type="radio" name="tier" value="A" checked><span style="--tc:var(--a)"><b>A</b> Очень хочу</span></label>
-          <label><input type="radio" name="tier" value="B"><span style="--tc:var(--b)"><b>B</b> Было бы здорово</span></label>
-          <label><input type="radio" name="tier" value="C"><span style="--tc:var(--c)"><b>C</b> Приятная мелочь</span></label>
-        </fieldset>
-        <div class="act full"><button id="fBtn">Добавить в тирлист</button><button type="button" id="fCancel" class="ghost" hidden>Отмена</button><p id="fHint" class="hint" aria-live="polite"></p></div>
-      </form>
-      <div id="board" class="board"></div>
-      <label class="santa"><input type="checkbox" id="ss"><span>Показать тирлист моему Тайному Санте<small>Если играешь в Тайного Санту, бот покажет ему твои желания. Само письмо всё равно получит только Дед Мороз.</small></span></label>
-    </section>
-  </div>
-  <div class="sendbar"><button id="send" class="big" type="button">Отправить Деду Морозу</button><p id="status" aria-live="polite"></p></div>
+  <section class="wish" aria-label="Мой вишлист">
+    <div class="wh"><h2>Мой вишлист</h2><span id="count"></span></div>
+    <p>Сверху — самое желанное, порядок меняй стрелками. Меняй список когда угодно и сохраняй заново.</p>
+    <form id="f" class="add" novalidate>
+      <input id="fName" maxlength="80" placeholder="Что хочешь? Например, наушники" aria-label="Название подарка">
+      <input id="fRef" placeholder="Артикул WB или ссылка" aria-label="Артикул Wildberries или ссылка">
+      <input id="fPrice" inputmode="numeric" placeholder="Цена, ₽" aria-label="Примерная цена в рублях">
+      <input id="fNote" class="full" maxlength="80" placeholder="Размер, цвет, любое уточнение" aria-label="Уточнение">
+      <div class="act full"><button id="fBtn">Добавить</button><button type="button" id="fCancel" class="ghost" hidden>Отмена</button><p id="fHint" class="hint" aria-live="polite"></p></div>
+    </form>
+    <ol id="board" class="board" aria-label="Подарки"></ol>
+  </section>
+  <div class="sendbar"><button id="send" class="big" type="button">Выложить в группу</button><p id="status" aria-live="polite"></p></div>
 </main>
 
-<footer><p>Письмо получит только Дед Мороз. Telegram сам подпишет, что оно от тебя.</p></footer>
+<footer><p>Вишлист видят все в группе. Подарок из него можно взять на себя — тогда другие увидят, что он занят, а ты не узнаешь, кто его дарит 🤫</p></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="seal" hidden><div class="env1"><div class="stripes"></div><b>Конверт запечатан</b><p>Отправляю письмо Деду Морозу…</p><button id="sealBtn" class="big" type="button">Отправить письмо</button></div></div>
+<div id="seal" hidden><div class="env1"><div class="stripes"></div><b>Почти готово!</b><p>Сохраняю вишлист…</p><button id="sealBtn" class="big" type="button">Сохранить вишлист</button></div></div>
 
 <script>
 {
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TIERS=[{k:'S',t:'Мечта'},{k:'A',t:'Очень хочу'},{k:'B',t:'Было бы здорово'},{k:'C',t:'Приятная мелочь'}];
-const KEY='dm-letter-v1',MAXI=25,MAXB=4096;
+const KEY='wl-v2',OLD='dm-letter-v1',PKEY='wl-pending',MAXI=25,MAXB=4096;
 const tg=window.Telegram&&window.Telegram.WebApp;
 const inTg=!!(tg&&tg.platform&&tg.platform!=='unknown');
 const CS=tg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
+const v61=!!(tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.1'));
 const sp=String((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'');
+const okBot=/^[A-Za-z0-9_]{5,32}$/.test(sp);
 const sendMode=location.hash==='#send';
-const groupMode=inTg&&!sendMode&&/^[A-Za-z0-9_]{5,32}$/.test(sp);
-const BOT=groupMode?sp:'',PKEY='dm-pending';
+const relay=inTg&&!sendMode&&okBot;          // открыто из группы: сохранить можно только через чат с ботом
+const BOT=okBot?sp:'NOVIGODNGbotbot';
 const fmtN=n=>Number(n).toLocaleString('ru-RU');
 const fmtD=t=>t?new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
 const rid=()=>Math.random().toString(36).slice(2,8);
-let st={text:'',sign:'',ss:false,items:[],sent:0,edited:0};
-let dirty=false,editing=null,dragId=null,tt=null,saveT=null;
+const bytes=s=>new TextEncoder().encode(s).length;
+let st={items:[],sent:0,edited:0};
+let dirty=false,editing=null,tt=null,saveT=null;
 
 function toast(msg,fn){const t=$('#toast');t.textContent='';const s=document.createElement('span');s.textContent=msg;t.append(s);if(fn){const b=document.createElement('button');b.type='button';b.textContent='Вернуть';b.addEventListener('click',()=>{fn();t.classList.remove('on')});t.append(b)}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),fn?6000:3500)}
-const v61=!!(tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.1'));
 function haptic(k){try{if(v61)tg.HapticFeedback.impactOccurred(k||'light')}catch(e){}}
 
 function link(it){if(/^\d{5,12}$/.test(String(it.art||'')))return'https://www.wildberries.ru/catalog/'+it.art+'/detail.aspx';const u=String(it.url||'');return/^https:\/\//i.test(u)?u:''}
 function parseRef(v){v=(v||'').trim();if(!v)return{art:'',url:''};if(/^\d{5,12}$/.test(v))return{art:v,url:''};const m=v.match(/wildberries\.ru\/catalog\/(\d{5,12})/i)||v.match(/wb\.ru\/catalog\/(\d{5,12})/i);if(m)return{art:m[1],url:''};if(/^https:\/\/\S+$/i.test(v))return v.length<=300?{art:'',url:v}:null;return null}
-function clean(items){return(Array.isArray(items)?items:[]).filter(i=>i&&typeof i==='object').slice(0,MAXI).map(i=>({id:String(i.id||rid()).slice(0,12),name:String(i.name||'').slice(0,80),art:String(i.art||''),url:String(i.url||''),price:Number(i.price)>0?Number(i.price):0,note:String(i.note||'').slice(0,80),tier:TIERS.some(T=>T.k===i.tier)?i.tier:'C'}))}
-function payload(){return JSON.stringify({v:1,t:st.text.trim().slice(0,1200),s:st.sign.trim().slice(0,60),ss:!!st.ss,i:st.items.map(i=>[i.id,i.name,i.art,i.url,i.price||0,i.note,i.tier])})}
-const bytes=s=>new TextEncoder().encode(s).length;
+function clean(items){return(Array.isArray(items)?items:[]).filter(i=>i&&typeof i==='object'&&i.name).slice(0,MAXI).map(i=>({id:String(i.id||rid()).slice(0,12),name:String(i.name).slice(0,80),art:String(i.art||''),url:String(i.url||''),price:Number(i.price)>0?Number(i.price):0,note:String(i.note||'').slice(0,80)}))}
+function payload(){return JSON.stringify({v:2,i:st.items.map(i=>[i.id,i.name,i.art,i.url,i.price||0,i.note])})}
 
-function persist(){
+function persist(now){
   const d=JSON.stringify({st,dirty});
   try{localStorage.setItem(KEY,d)}catch(e){}
-  clearTimeout(saveT);saveT=setTimeout(()=>{if(CS&&d.length<=4096){try{CS.setItem(KEY,d,()=>{})}catch(e){}}},700);
+  clearTimeout(saveT);
+  const cs=()=>{if(CS&&d.length<=4096){try{CS.setItem(KEY,d,()=>{})}catch(e){}}};
+  if(now)cs();else saveT=setTimeout(cs,700);
 }
 function restore(d){try{const x=JSON.parse(d||'null');if(x&&x.st&&Array.isArray(x.st.items))return x}catch(e){}return null}
+function fromV1(x){  // черновик старого «письма Деду Морозу»: берём подарки, тиры превращаем в порядок
+  if(!x||!x.st.items.length)return null;
+  const o={S:0,A:1,B:2,C:3};
+  return{st:{items:clean([...x.st.items].sort((a,b)=>(o[a.tier]??3)-(o[b.tier]??3))),sent:0,edited:x.st.edited||1},dirty:true};
+}
 
-function tag(it){
-  const l=link(it);
-  return `<li class="tag" data-id="${esc(it.id)}" draggable="true">
+function tag(it,i){
+  const l=link(it),n=st.items.length;
+  return `<li class="tag" data-id="${esc(it.id)}">
+    <span class="num" aria-hidden="true">${i+1}</span>
     <b class="nm">${esc(it.name)}</b>
     <span class="meta">${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${it.art?'WB '+esc(it.art):'Ссылка'}</a>`:''}${it.price?`<span>≈ ${esc(fmtN(it.price))} ₽</span>`:''}</span>
     ${it.note?`<span class="note">${esc(it.note)}</span>`:''}
-    <span class="ctl"><button type="button" data-a="up" aria-label="Выше в тирлисте">↑</button><button type="button" data-a="down" aria-label="Ниже в тирлисте">↓</button><button type="button" data-a="edit">Изменить</button><button type="button" data-a="del">Убрать</button></span>
+    <span class="ctl"><button type="button" data-a="up" aria-label="Выше" ${i===0?'disabled':''}>↑</button><button type="button" data-a="down" aria-label="Ниже" ${i===n-1?'disabled':''}>↓</button><button type="button" data-a="edit">Изменить</button><button type="button" data-a="del">Убрать</button></span>
   </li>`}
-function renderBoard(){$('#board').innerHTML=TIERS.map(T=>{const its=st.items.filter(i=>i.tier===T.k);return `<div class="tier" data-t="${T.k}"><div class="tl"><b>${T.k}</b><span>${T.t}</span></div><ul class="its">${its.length?its.map(tag).join(''):'<li class="empty">Пока пусто</li>'}</ul></div>`}).join('')}
+function renderBoard(){
+  $('#board').innerHTML=st.items.length?st.items.map(tag).join(''):'<li class="empty">Пока пусто — добавь первый подарок 👆</li>';
+  $('#count').textContent=st.items.length?st.items.length+' из '+MAXI:'';
+}
 function touched(){st.edited=Date.now();dirty=true;persist();status()}
-function fillInputs(){$('#txt').value=st.text||'';$('#sign').value=st.sign||'';$('#ss').checked=!!st.ss}
 
 function status(msg){
   const s=$('#status'),b=$('#send');
   const n=bytes(payload()),pct=Math.round(n/MAXB*100);
-  b.textContent=groupMode?'Запечатать и отправить':st.sent?'Отправить изменения':'Отправить Деду Морозу';
+  b.textContent=st.sent?'Сохранить изменения':'Выложить в группу';
   let t;
   if(msg)t=msg;
-  else if(!inTg)t='Это письмо открывается в Telegram: напиши боту Деда Мороза и нажми кнопку «Письмо Деду Морозу» внизу чата.';
-  else if(groupMode)t='Допиши письмо и нажми «Запечатать и отправить». Потом Telegram откроет чат с почтальоном — там останется одно касание.';
-  else if(st.sent&&!dirty)t='Письмо у Деда Мороза · '+fmtD(st.sent)+'. Можно поправить и отправить заново.';
-  else if(st.sent)t='Есть изменения — отправь ещё раз, Дед Мороз получит новую версию.';
-  else t='Допиши письмо и нажми «Отправить».';
+  else if(!inTg)t='Вишлист открывается в Telegram: кнопка «✏️ Мой вишлист» в закрепе группы или в чате с ботом.';
+  else if(!st.items.length&&st.sent)t='Список пуст — если сохранить, твой вишлист уберётся из группы.';
+  else if(st.sent&&!dirty)t='Вишлист в группе · сохранён '+fmtD(st.sent)+'. Меняй когда угодно и сохраняй заново.';
+  else if(st.sent)t='Есть изменения — сохрани, и в группе появится свежая версия.';
+  else if(relay)t='Добавь подарки и нажми «Выложить в группу». Telegram откроет чат с ботом — там останется одно касание.';
+  else t='Добавь подарки и нажми «Выложить в группу» — вишлист увидят все.';
   s.textContent=t;
-  if(pct>=70){const r=document.createElement('span');r.id='room';r.textContent=pct>100?'Письмо не влезает в конверт — сократи текст или убери пару подарков.':'Конверт заполнен на '+pct+'%';if(pct>100)r.className='full';s.append(r)}
+  if(pct>=70){const r=document.createElement('span');r.id='room';r.textContent=pct>100?'Список слишком длинный для Telegram — убери пару подарков или сократи уточнения.':'Список заполнен на '+pct+'%';if(pct>100)r.className='full';s.append(r)}
 }
 
-function fill(it){editing=it.id;$('#fName').value=it.name;$('#fRef').value=it.art||it.url||'';$('#fPrice').value=it.price||'';$('#fNote').value=it.note||'';const r=document.querySelector(`input[name=tier][value="${it.tier}"]`);if(r)r.checked=true;$('#fBtn').textContent='Сохранить';$('#fCancel').hidden=false;$('#fHint').textContent='';$('#f').scrollIntoView({block:'nearest'});$('#fName').focus()}
-function resetForm(keep){editing=null;$('#f').reset();if(keep){const r=document.querySelector(`input[name=tier][value="${keep}"]`);if(r)r.checked=true}$('#fBtn').textContent='Добавить в тирлист';$('#fCancel').hidden=true;$('#fHint').textContent=''}
+function fill(it){editing=it.id;$('#fName').value=it.name;$('#fRef').value=it.art||it.url||'';$('#fPrice').value=it.price||'';$('#fNote').value=it.note||'';$('#fBtn').textContent='Сохранить';$('#fCancel').hidden=false;$('#fHint').textContent='';$('#f').scrollIntoView({block:'nearest'});$('#fName').focus()}
+function resetForm(){editing=null;$('#f').reset();$('#fBtn').textContent='Добавить';$('#fCancel').hidden=true;$('#fHint').textContent=''}
 
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
@@ -249,60 +216,52 @@ $('#f').addEventListener('submit',e=>{
   const ref=parseRef($('#fRef').value);
   if(!ref){$('#fHint').textContent='Артикул WB — только цифры, например 123456789. Или вставь ссылку целиком, с https://';$('#fRef').focus();return}
   const pr=parseInt(($('#fPrice').value||'').replace(/\D/g,''),10);
-  const tier=(document.querySelector('input[name=tier]:checked')||{}).value||'A';
-  const data={name:name.slice(0,80),art:ref.art,url:ref.url,price:pr>0?Math.min(pr,9999999):0,note:$('#fNote').value.trim().slice(0,80),tier};
+  const data={name:name.slice(0,80),art:ref.art,url:ref.url,price:pr>0?Math.min(pr,9999999):0,note:$('#fNote').value.trim().slice(0,80)};
   if(editing){const it=st.items.find(x=>x.id===editing);if(it)Object.assign(it,data)}
-  else{if(st.items.length>=MAXI){$('#fHint').textContent=MAXI+' желаний — это потолок даже для Деда Мороза';return}st.items.push({id:rid(),...data})}
-  resetForm(tier);touched();renderBoard();haptic();$('#fName').focus();
+  else{if(st.items.length>=MAXI){$('#fHint').textContent=MAXI+' подарков — это максимум';return}st.items.push({id:rid(),...data})}
+  resetForm();touched();renderBoard();haptic();$('#fName').focus();
 });
 $('#fCancel').addEventListener('click',()=>resetForm());
-$('#txt').addEventListener('input',e=>{st.text=e.target.value;touched()});
-$('#sign').addEventListener('input',e=>{st.sign=e.target.value;touched()});
-$('#ss').addEventListener('change',e=>{st.ss=e.target.checked;touched()});
 
 $('#board').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const id=b.closest('.tag').dataset.id,i=st.items.findIndex(x=>x.id===id);if(i<0)return;
   const it=st.items[i],a=b.dataset.a;
   if(a==='edit'){fill(it);return}
-  if(a==='up'||a==='down'){const k=TIERS.findIndex(T=>T.k===it.tier)+(a==='up'?-1:1);if(k<0||k>=TIERS.length)return;it.tier=TIERS[k].k;haptic()}
-  if(a==='del'){st.items.splice(i,1);if(editing===id)resetForm();toast('Убрано из тирлиста',()=>{st.items.splice(Math.min(i,st.items.length),0,it);touched();renderBoard()})}
+  if(a==='up'||a==='down'){const j=i+(a==='up'?-1:1);if(j<0||j>=st.items.length)return;st.items.splice(i,1);st.items.splice(j,0,it);haptic()}
+  if(a==='del'){st.items.splice(i,1);if(editing===id)resetForm();toast('Убрано из вишлиста',()=>{st.items.splice(Math.min(i,st.items.length),0,it);touched();renderBoard()})}
   touched();renderBoard();
-  const again=document.querySelector(`#board .tag[data-id="${CSS.escape(id)}"] button[data-a="${a}"]`);if(again)again.focus();
+  const again=document.querySelector(`#board .tag[data-id="${CSS.escape(id)}"] button[data-a="${a}"]:not(:disabled)`);if(again)again.focus();
 });
-$('#board').addEventListener('dragstart',e=>{const t=e.target.closest('.tag');if(!t)return;dragId=t.dataset.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
-$('#board').addEventListener('dragover',e=>{const r=e.target.closest('.tier');if(!r||!dragId)return;e.preventDefault();document.querySelectorAll('#board .tier.over').forEach(x=>{if(x!==r)x.classList.remove('over')});r.classList.add('over')});
-$('#board').addEventListener('dragleave',e=>{const r=e.target.closest('.tier');if(r&&!r.contains(e.relatedTarget))r.classList.remove('over')});
-$('#board').addEventListener('drop',e=>{const r=e.target.closest('.tier');if(!r||!dragId)return;e.preventDefault();r.classList.remove('over');const it=st.items.find(x=>x.id===dragId);dragId=null;if(it&&it.tier!==r.dataset.t){it.tier=r.dataset.t;touched();renderBoard()}});
-$('#board').addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('#board .tier.over').forEach(x=>x.classList.remove('over'))});
 
 $('#send').addEventListener('click',()=>{
-  if(!inTg){status();toast('Открой письмо через бота в Telegram');return}
-  if(!st.text.trim()&&!st.items.length){toast('Письмо пустое — напиши пару слов или добавь подарок');return}
+  if(!inTg){status();toast('Открой вишлист в Telegram');return}
+  if(!st.items.length&&!st.sent){toast('Добавь хотя бы один подарок');return}
   const p=payload();
-  if(bytes(p)>MAXB){status();toast('Письмо не влезает в конверт — сократи его');return}
-  if(groupMode)seal(p);else deliver(p);
+  if(bytes(p)>MAXB){status();toast('Список слишком длинный — убери пару подарков');return}
+  if(relay)seal(p);else deliver(p);
 });
 function deliver(p){
-  st.sent=Date.now();dirty=false;persist();
-  try{if(CS)CS.setItem(KEY,JSON.stringify({st,dirty}),()=>{})}catch(e){}
-  try{haptic('medium');tg.sendData(p)}catch(e){}
-  setTimeout(()=>{st.sent=0;dirty=true;persist();status('Не получилось отправить отсюда. Закрой это окно и открой письмо кнопкой «Письмо Деду Морозу» внизу чата с ботом — оттуда оно точно дойдёт.')},2500);
+  const prev=st.sent;
+  st.sent=Date.now();dirty=false;persist(true);
+  haptic('medium');try{tg.sendData(p)}catch(e){}
+  // Окно закрылось — значит, данные ушли боту. Не закрылось (открыто не кнопкой из чата) — идём через чат с ботом.
+  setTimeout(()=>{st.sent=prev;dirty=true;persist(true);seal(p)},2000);
 }
 function seal(p){
   try{localStorage.setItem(PKEY,p)}catch(e){}
   $('#send').disabled=true;haptic('medium');
-  status('Конверт запечатан! Открываю чат с почтальоном — там нажми «📮 Отправить письмо» внизу.');
+  status('Открываю чат с ботом — там нажми «📮 Сохранить вишлист» внизу.');
   let gone=false;
   const go=()=>{if(gone)return;gone=true;try{tg.openTelegramLink('https://t.me/'+BOT+'?start=send')}catch(e){}setTimeout(()=>{try{tg.close()}catch(e){}},800)};
   if(CS){try{CS.setItem(PKEY,p,()=>go())}catch(e){go()}setTimeout(go,1500)}else go();
 }
 function sendPending(){
   const finish=v=>{
-    if(!v){status('Запечатанного конверта не нашлось — допиши письмо здесь и нажми «Отправить».');return}
+    if(!v){status('Несохранённых изменений не нашлось — поправь вишлист здесь и нажми «Сохранить».');return}
     $('#seal').hidden=false;
     let fired=false;
-    const fire=()=>{if(fired)return;fired=true;try{localStorage.removeItem(PKEY)}catch(e){}try{if(CS)CS.removeItem(PKEY,()=>{})}catch(e){}st.sent=Date.now();dirty=false;persist();try{tg.sendData(v)}catch(e){}setTimeout(()=>{fired=false},2500)};
+    const fire=()=>{if(fired)return;fired=true;try{localStorage.removeItem(PKEY)}catch(e){}try{if(CS)CS.removeItem(PKEY,()=>{})}catch(e){}st.sent=Date.now();dirty=false;persist(true);try{tg.sendData(v)}catch(e){}setTimeout(()=>{fired=false},2500)};
     $('#sealBtn').addEventListener('click',fire);setTimeout(fire,500);
   };
   let local=null;try{local=localStorage.getItem(PKEY)}catch(e){}
@@ -334,12 +293,17 @@ function decor(){
   $('#stars').innerHTML=s;$('#snow').innerHTML=f;
 }
 
-function apply(x){if(!x)return;st={...st,...x.st,items:clean(x.st.items)};dirty=!!x.dirty;fillInputs();renderBoard();status()}
+const busy=()=>/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
+function apply(x){if(!x)return;st={...st,...x.st,items:clean(x.st.items)};dirty=!!x.dirty;renderBoard();status()}
 if(tg){try{tg.ready();tg.expand();if(v61){tg.setHeaderColor('#04121b');tg.setBackgroundColor('#0b2530')}}catch(e){}}
-let local=null;try{local=restore(localStorage.getItem(KEY))}catch(e){}
-apply(local);fillInputs();renderBoard();decor();status();
+let local=null;try{local=restore(localStorage.getItem(KEY))||fromV1(restore(localStorage.getItem(OLD)))}catch(e){}
+apply(local);renderBoard();decor();status();
 if(sendMode&&inTg)sendPending();
-if(CS){try{CS.getItem(KEY,(err,v)=>{const c=err?null:restore(v);if(c&&(c.st.edited||0)>((local&&local.st.edited)||0)&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT')apply(c)})}catch(e){}}
+if(CS){try{
+  const use=c=>{if(c&&(c.st.edited||0)>((local&&local.st.edited)||0)&&!busy())apply(c)};
+  CS.getItem(KEY,(err,v)=>{const c=err?null:restore(v);if(c)use(c);else CS.getItem(OLD,(e2,v2)=>use(e2?null:fromV1(restore(v2))))});
+}catch(e){}}
+
 }
 </script>
 </body>
