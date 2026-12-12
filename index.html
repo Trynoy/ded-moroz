@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Письмо Деду Морозу</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Marck+Script&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2530;--bg2:#0f2f3c;--deep:#06202b;--ink:#eef4f7;--mut:#a9bfca;--line:#21414e;--red:#e5383b;--paper:#fbf5e9;--pin:#2a2320;--s:#ff5a5f;--a:#f4ad3d;--b:#4cc27c;--c:#6cb8f0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+input,textarea,button{font:inherit;font-size:16px}
+button{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:500;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(#04121b,#0e3241);padding:96px max(16px,5vw) 150px;text-align:center}
+#gar{position:absolute;left:0;top:0;width:100%;height:150px;z-index:2}
+.stars{position:absolute;inset:0;z-index:0}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+.moon{position:absolute;right:9%;top:54px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffdf0,#f1e5bd 62%,#d6c891);box-shadow:0 0 80px 14px rgba(255,244,205,.13);z-index:1}
+.htxt{position:relative;z-index:3}
+h1{font:400 clamp(38px,8vw,60px)/1.05 Lobster,cursive;margin:0 0 12px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero p{max-width:58ch;margin:0 auto;color:#cfe0e8;font-size:16px}
+.firs{position:absolute;left:0;bottom:0;width:100%;height:130px;z-index:1}
+
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#snow i{position:absolute;top:-12px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:var(--o);animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translate3d(var(--dx),106vh,0)}}
+.glow{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+
+.band{position:relative;z-index:2;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;max-width:1240px;margin:0 auto;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.paper{position:relative;background:var(--paper);color:var(--pin);border-radius:6px;padding:34px clamp(16px,3vw,32px) 24px;box-shadow:0 20px 44px rgba(0,0,0,.4);transform:rotate(-.6deg)}
+.stripes{position:absolute;left:0;right:0;top:0;height:10px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,#e5383b 0 16px,#fff 16px 26px,#2f8f5b 26px 42px,#fff 42px 52px)}
+.lbl{display:block;font:400 28px/1.2 "Marck Script",cursive;margin-bottom:8px}
+#txt{display:block;width:100%;border:0;background:transparent repeating-linear-gradient(transparent 0 33px,#dccfb9 33px 34px);font:400 22px/34px "Marck Script",cursive;color:var(--pin);resize:vertical;min-height:238px;padding:0}
+#txt::placeholder,#sign::placeholder{color:#a39684}
+.signrow{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-top:14px;font:400 22px/1.2 "Marck Script",cursive;flex-wrap:wrap}
+#sign{font:400 24px/1.2 "Marck Script",cursive;border:0;border-bottom:2px solid #cbbca2;background:transparent;color:var(--pin);padding:6px 4px;min-height:44px;width:min(240px,100%)}
+
+.wish{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+h2{font:700 22px/1.2 Rubik,sans-serif;margin:0 0 4px}
+.wish>p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,.9fr);gap:8px}
+.add .full{grid-column:1/-1}
+@media(max-width:560px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add #fName{grid-column:1/-1}}
+.add input{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);width:100%}
+.add input::placeholder{color:#7f99a6}
+.tsel{border:0;padding:0;margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.tsel legend{font-size:14px;color:var(--mut);margin-bottom:6px;padding:0}
+.tsel label{position:relative}
+.tsel input{position:absolute;opacity:0;width:1px;height:1px}
+.tsel span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);cursor:pointer}
+.tsel span b{color:var(--tc)}
+.tsel input:checked+span{background:var(--tc);border-color:var(--tc);color:#08141a}
+.tsel input:checked+span b{color:#08141a}
+.tsel input:focus-visible+span{outline:3px solid #ffd166;outline-offset:2px}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{margin:0;color:#ffb4a8;font-size:14px}
+
+.board{display:grid;gap:8px;margin-top:16px}
+.tier{display:grid;grid-template-columns:88px minmax(0,1fr);background:#08222d;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tier[data-t=S]{--tc:var(--s)}.tier[data-t=A]{--tc:var(--a)}.tier[data-t=B]{--tc:var(--b)}.tier[data-t=C]{--tc:var(--c)}
+.tier.over{outline:2px dashed var(--tc);outline-offset:-2px}
+.tl{background:var(--tc);color:#08141a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;text-align:center}
+.tl b{font:700 30px/1 Rubik,sans-serif}
+.tl span{font-size:13px;line-height:1.2;font-weight:500;margin-top:4px}
+.its{list-style:none;margin:0;padding:8px;display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start}
+.tag{position:relative;background:var(--paper);color:var(--pin);border-radius:10px;padding:9px 12px 10px;display:flex;flex-direction:column;gap:3px;flex:1 1 190px;max-width:100%}
+.tag::before{content:"";position:absolute;right:11px;top:11px;width:9px;height:9px;border-radius:50%;background:#08222d;box-shadow:inset 0 0 0 2px #cbbca2}
+.tag[draggable=true]{cursor:grab}
+.nm{font-weight:700;overflow-wrap:anywhere;padding-right:20px;line-height:1.3}
+.meta{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+.meta a{color:#b3261e;font-weight:500}
+.note{font-size:14px;color:#5e5249;overflow-wrap:anywhere}
+.ctl{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.ctl button{min-height:44px;min-width:44px;padding:6px 12px;background:#efe5d2;color:var(--pin);font-size:14px}
+.empty{color:var(--mut);font-size:14px;align-self:center;padding:8px}
+@media(max-width:480px){.tier{grid-template-columns:66px minmax(0,1fr)}.tl b{font-size:26px}}
+
+.santa{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:#08222d;border:1px solid var(--line);cursor:pointer}
+.santa input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.santa span{font-size:15px}
+.santa small{display:block;color:var(--mut);font-size:14px}
+
+.sendbar{max-width:1240px;margin:24px auto 0;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.big{font-size:18px;padding:14px 28px;border-radius:999px;box-shadow:0 10px 28px rgba(229,56,59,.35)}
+#status{margin:0;color:var(--mut);max-width:62ch;flex:1 1 260px}
+#room{display:block;font-size:14px;color:var(--mut)}
+#room.full{color:#ffb4a8}
+
+footer{position:relative;z-index:2;color:var(--mut);font-size:14px;text-align:center;padding:8px 16px 40px}
+footer p{max-width:62ch;margin:0 auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);visibility:hidden;background:#fff;color:#14232b;border-radius:999px;padding:8px 10px 8px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .25s,visibility .25s;z-index:6;max-width:calc(100% - 32px)}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#toast button{min-height:40px;padding:6px 14px}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.glow{animation:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <svg id="gar" aria-hidden="true"></svg>
+  <div class="htxt">
+    <h1>Письмо Деду Морозу</h1>
+    <p>Напиши пару тёплых слов и собери тирлист подарков: от мечты до приятной мелочи. Можно с артикулами Wildberries.</p>
+  </div>
+  <svg class="firs" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <path id="fir" d="M0-100C4-88 10-80 18-72H9C15-62 22-54 30-46H17C24-36 32-27 42-18H6V0H-6V-18H-42C-32-27-24-36-17-46H-30C-22-54-15-62-9-72H-18C-10-80-4-88 0-100Z"/>
+      <path id="cap" d="M0-100C3-91 7-84 12-78C6-80 3-77 0-74C-3-77-6-80-12-78C-7-84-3-91 0-100ZM-18-72C-12-70-6-69 0-68C6-69 12-70 18-72C10-66 5-63 0-62C-5-63-10-66-18-72ZM-30-46C-20-43-10-42 0-41C10-42 20-43 30-46C18-38 9-35 0-34C-9-35-18-38-30-46Z"/>
+    </defs>
+    <path d="M0 108C140 84 300 98 430 104S700 80 860 94 1100 88 1200 100V150H0Z" fill="#123a4a"/>
+    <g fill="#14403a">
+      <use href="#fir" transform="translate(60 124) scale(.55)"/><use href="#fir" transform="translate(150 118) scale(.7)"/><use href="#fir" transform="translate(330 122) scale(.6)"/><use href="#fir" transform="translate(520 112) scale(.75)"/><use href="#fir" transform="translate(610 118) scale(.55)"/><use href="#fir" transform="translate(790 110) scale(.7)"/><use href="#fir" transform="translate(980 116) scale(.62)"/><use href="#fir" transform="translate(1130 112) scale(.72)"/>
+    </g>
+    <g fill="#0a2a23">
+      <use href="#fir" transform="translate(20 146) scale(1.05)"/><use href="#fir" transform="translate(240 146) scale(.85)"/><use href="#fir" transform="translate(420 146) scale(1.15)"/><use href="#fir" transform="translate(700 146) scale(.9)"/><use href="#fir" transform="translate(880 146) scale(1.2)"/><use href="#fir" transform="translate(1060 146) scale(.88)"/><use href="#fir" transform="translate(1190 146) scale(1.05)"/>
+    </g>
+    <g fill="#e6f0f6" opacity=".92">
+      <use href="#cap" transform="translate(20 146) scale(1.05)"/><use href="#cap" transform="translate(240 146) scale(.85)"/><use href="#cap" transform="translate(420 146) scale(1.15)"/><use href="#cap" transform="translate(700 146) scale(.9)"/><use href="#cap" transform="translate(880 146) scale(1.2)"/><use href="#cap" transform="translate(1060 146) scale(.88)"/><use href="#cap" transform="translate(1190 146) scale(1.05)"/>
+    </g>
+    <path d="M0 136C200 124 420 146 640 134S1000 124 1200 136V150H0Z" fill="#d7e5ee"/>
+  </svg>
+</header>
+<div id="snow" aria-hidden="true"></div>
+
+<main class="band">
+  <div class="grid">
+    <section class="paper" aria-label="Письмо">
+      <div class="stripes"></div>
+      <label for="txt" class="lbl">Дорогой Дедушка Мороз!</label>
+      <textarea id="txt" rows="7" maxlength="1200" placeholder="В этом году я вёл себя почти хорошо…"></textarea>
+      <div class="signrow"><label for="sign">С любовью,</label><input id="sign" maxlength="60" placeholder="подпись" autocomplete="nickname"></div>
+    </section>
+
+    <section class="wish" aria-label="Тирлист подарков">
+      <h2>Тирлист подарков</h2>
+      <p>S — мечта, C — приятная мелочь. Перетаскивай подарки между рядами или жми стрелки.</p>
+      <form id="f" class="add" novalidate>
+        <input id="fName" maxlength="80" placeholder="Что хочешь? Например, наушники" aria-label="Название подарка">
+        <input id="fRef" placeholder="Артикул WB или ссылка" aria-label="Артикул Wildberries или ссылка">
+        <input id="fPrice" inputmode="numeric" placeholder="Цена, ₽" aria-label="Примерная цена в рублях">
+        <input id="fNote" class="full" maxlength="80" placeholder="Размер, цвет, любое уточнение" aria-label="Уточнение">
+        <fieldset class="tsel full"><legend>Куда в тирлист</legend>
+          <label><input type="radio" name="tier" value="S"><span style="--tc:var(--s)"><b>S</b> Мечта</span></label>
+          <label><input type="radio" name="tier" value="A" checked><span style="--tc:var(--a)"><b>A</b> Очень хочу</span></label>
+          <label><input type="radio" name="tier" value="B"><span style="--tc:var(--b)"><b>B</b> Было бы здорово</span></label>
+          <label><input type="radio" name="tier" value="C"><span style="--tc:var(--c)"><b>C</b> Приятная мелочь</span></label>
+        </fieldset>
+        <div class="act full"><button id="fBtn">Добавить в тирлист</button><button type="button" id="fCancel" class="ghost" hidden>Отмена</button><p id="fHint" class="hint" aria-live="polite"></p></div>
+      </form>
+      <div id="board" class="board"></div>
+      <label class="santa"><input type="checkbox" id="ss"><span>Показать тирлист моему Тайному Санте<small>Если играешь в Тайного Санту, бот покажет ему твои желания. Само письмо всё равно получит только Дед Мороз.</small></span></label>
+    </section>
+  </div>
+  <div class="sendbar"><button id="send" class="big" type="button">Отправить Деду Морозу</button><p id="status" aria-live="polite"></p></div>
+</main>
+
+<footer><p>Письмо получит только Дед Мороз. Telegram сам подпишет, что оно от тебя.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIERS=[{k:'S',t:'Мечта'},{k:'A',t:'Очень хочу'},{k:'B',t:'Было бы здорово'},{k:'C',t:'Приятная мелочь'}];
+const KEY='dm-letter-v1',MAXI=25,MAXB=4096;
+const tg=window.Telegram&&window.Telegram.WebApp;
+const inTg=!!(tg&&tg.platform&&tg.platform!=='unknown');
+const CS=tg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
+const fmtN=n=>Number(n).toLocaleString('ru-RU');
+const fmtD=t=>t?new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+const rid=()=>Math.random().toString(36).slice(2,8);
+let st={text:'',sign:'',ss:false,items:[],sent:0,edited:0};
+let dirty=false,editing=null,dragId=null,tt=null,saveT=null;
+
+function toast(msg,fn){const t=$('#toast');t.textContent='';const s=document.createElement('span');s.textContent=msg;t.append(s);if(fn){const b=document.createElement('button');b.type='button';b.textContent='Вернуть';b.addEventListener('click',()=>{fn();t.classList.remove('on')});t.append(b)}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),fn?6000:3500)}
+const v61=!!(tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.1'));
+function haptic(k){try{if(v61)tg.HapticFeedback.impactOccurred(k||'light')}catch(e){}}
+
+function link(it){if(/^\d{5,12}$/.test(String(it.art||'')))return'https://www.wildberries.ru/catalog/'+it.art+'/detail.aspx';const u=String(it.url||'');return/^https:\/\//i.test(u)?u:''}
+function parseRef(v){v=(v||'').trim();if(!v)return{art:'',url:''};if(/^\d{5,12}$/.test(v))return{art:v,url:''};const m=v.match(/wildberries\.ru\/catalog\/(\d{5,12})/i)||v.match(/wb\.ru\/catalog\/(\d{5,12})/i);if(m)return{art:m[1],url:''};if(/^https:\/\/\S+$/i.test(v))return v.length<=300?{art:'',url:v}:null;return null}
+function clean(items){return(Array.isArray(items)?items:[]).filter(i=>i&&typeof i==='object').slice(0,MAXI).map(i=>({id:String(i.id||rid()).slice(0,12),name:String(i.name||'').slice(0,80),art:String(i.art||''),url:String(i.url||''),price:Number(i.price)>0?Number(i.price):0,note:String(i.note||'').slice(0,80),tier:TIERS.some(T=>T.k===i.tier)?i.tier:'C'}))}
+function payload(){return JSON.stringify({v:1,t:st.text.trim().slice(0,1200),s:st.sign.trim().slice(0,60),ss:!!st.ss,i:st.items.map(i=>[i.id,i.name,i.art,i.url,i.price||0,i.note,i.tier])})}
+const bytes=s=>new TextEncoder().encode(s).length;
+
+function persist(){
+  const d=JSON.stringify({st,dirty});
+  try{localStorage.setItem(KEY,d)}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(CS&&d.length<=4096){try{CS.setItem(KEY,d,()=>{})}catch(e){}}},700);
+}
+function restore(d){try{const x=JSON.parse(d||'null');if(x&&x.st&&Array.isArray(x.st.items))return x}catch(e){}return null}
+
+function tag(it){
+  const l=link(it);
+  return `<li class="tag" data-id="${esc(it.id)}" draggable="true">
+    <b class="nm">${esc(it.name)}</b>
+    <span class="meta">${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${it.art?'WB '+esc(it.art):'Ссылка'}</a>`:''}${it.price?`<span>≈ ${esc(fmtN(it.price))} ₽</span>`:''}</span>
+    ${it.note?`<span class="note">${esc(it.note)}</span>`:''}
+    <span class="ctl"><button type="button" data-a="up" aria-label="Выше в тирлисте">↑</button><button type="button" data-a="down" aria-label="Ниже в тирлисте">↓</button><button type="button" data-a="edit">Изменить</button><button type="button" data-a="del">Убрать</button></span>
+  </li>`}
+function renderBoard(){$('#board').innerHTML=TIERS.map(T=>{const its=st.items.filter(i=>i.tier===T.k);return `<div class="tier" data-t="${T.k}"><div class="tl"><b>${T.k}</b><span>${T.t}</span></div><ul class="its">${its.length?its.map(tag).join(''):'<li class="empty">Пока пусто</li>'}</ul></div>`}).join('')}
+function touched(){st.edited=Date.now();dirty=true;persist();status()}
+function fillInputs(){$('#txt').value=st.text||'';$('#sign').value=st.sign||'';$('#ss').checked=!!st.ss}
+
+function status(msg){
+  const s=$('#status'),b=$('#send');
+  const n=bytes(payload()),pct=Math.round(n/MAXB*100);
+  b.textContent=st.sent?'Отправить изменения':'Отправить Деду Морозу';
+  let t;
+  if(msg)t=msg;
+  else if(!inTg)t='Это письмо открывается в Telegram: напиши боту Деда Мороза и нажми кнопку «Письмо Деду Морозу» внизу чата.';
+  else if(st.sent&&!dirty)t='Письмо у Деда Мороза · '+fmtD(st.sent)+'. Можно поправить и отправить заново.';
+  else if(st.sent)t='Есть изменения — отправь ещё раз, Дед Мороз получит новую версию.';
+  else t='Допиши письмо и нажми «Отправить».';
+  s.textContent=t;
+  if(pct>=70){const r=document.createElement('span');r.id='room';r.textContent=pct>100?'Письмо не влезает в конверт — сократи текст или убери пару подарков.':'Конверт заполнен на '+pct+'%';if(pct>100)r.className='full';s.append(r)}
+}
+
+function fill(it){editing=it.id;$('#fName').value=it.name;$('#fRef').value=it.art||it.url||'';$('#fPrice').value=it.price||'';$('#fNote').value=it.note||'';const r=document.querySelector(`input[name=tier][value="${it.tier}"]`);if(r)r.checked=true;$('#fBtn').textContent='Сохранить';$('#fCancel').hidden=false;$('#fHint').textContent='';$('#f').scrollIntoView({block:'nearest'});$('#fName').focus()}
+function resetForm(keep){editing=null;$('#f').reset();if(keep){const r=document.querySelector(`input[name=tier][value="${keep}"]`);if(r)r.checked=true}$('#fBtn').textContent='Добавить в тирлист';$('#fCancel').hidden=true;$('#fHint').textContent=''}
+
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim();
+  if(!name){$('#fHint').textContent='Напиши, что хочешь получить';$('#fName').focus();return}
+  const ref=parseRef($('#fRef').value);
+  if(!ref){$('#fHint').textContent='Артикул WB — только цифры, например 123456789. Или вставь ссылку целиком, с https://';$('#fRef').focus();return}
+  const pr=parseInt(($('#fPrice').value||'').replace(/\D/g,''),10);
+  const tier=(document.querySelector('input[name=tier]:checked')||{}).value||'A';
+  const data={name:name.slice(0,80),art:ref.art,url:ref.url,price:pr>0?Math.min(pr,9999999):0,note:$('#fNote').value.trim().slice(0,80),tier};
+  if(editing){const it=st.items.find(x=>x.id===editing);if(it)Object.assign(it,data)}
+  else{if(st.items.length>=MAXI){$('#fHint').textContent=MAXI+' желаний — это потолок даже для Деда Мороза';return}st.items.push({id:rid(),...data})}
+  resetForm(tier);touched();renderBoard();haptic();$('#fName').focus();
+});
+$('#fCancel').addEventListener('click',()=>resetForm());
+$('#txt').addEventListener('input',e=>{st.text=e.target.value;touched()});
+$('#sign').addEventListener('input',e=>{st.sign=e.target.value;touched()});
+$('#ss').addEventListener('change',e=>{st.ss=e.target.checked;touched()});
+
+$('#board').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const id=b.closest('.tag').dataset.id,i=st.items.findIndex(x=>x.id===id);if(i<0)return;
+  const it=st.items[i],a=b.dataset.a;
+  if(a==='edit'){fill(it);return}
+  if(a==='up'||a==='down'){const k=TIERS.findIndex(T=>T.k===it.tier)+(a==='up'?-1:1);if(k<0||k>=TIERS.length)return;it.tier=TIERS[k].k;haptic()}
+  if(a==='del'){st.items.splice(i,1);if(editing===id)resetForm();toast('Убрано из тирлиста',()=>{st.items.splice(Math.min(i,st.items.length),0,it);touched();renderBoard()})}
+  touched();renderBoard();
+  const again=document.querySelector(`#board .tag[data-id="${CSS.escape(id)}"] button[data-a="${a}"]`);if(again)again.focus();
+});
+$('#board').addEventListener('dragstart',e=>{const t=e.target.closest('.tag');if(!t)return;dragId=t.dataset.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+$('#board').addEventListener('dragover',e=>{const r=e.target.closest('.tier');if(!r||!dragId)return;e.preventDefault();document.querySelectorAll('#board .tier.over').forEach(x=>{if(x!==r)x.classList.remove('over')});r.classList.add('over')});
+$('#board').addEventListener('dragleave',e=>{const r=e.target.closest('.tier');if(r&&!r.contains(e.relatedTarget))r.classList.remove('over')});
+$('#board').addEventListener('drop',e=>{const r=e.target.closest('.tier');if(!r||!dragId)return;e.preventDefault();r.classList.remove('over');const it=st.items.find(x=>x.id===dragId);dragId=null;if(it&&it.tier!==r.dataset.t){it.tier=r.dataset.t;touched();renderBoard()}});
+$('#board').addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('#board .tier.over').forEach(x=>x.classList.remove('over'))});
+
+$('#send').addEventListener('click',()=>{
+  if(!inTg){status();toast('Открой письмо через бота в Telegram');return}
+  if(!st.text.trim()&&!st.items.length){toast('Письмо пустое — напиши пару слов или добавь подарок');return}
+  const p=payload();
+  if(bytes(p)>MAXB){status();toast('Письмо не влезает в конверт — сократи его');return}
+  st.sent=Date.now();dirty=false;persist();
+  try{if(CS)CS.setItem(KEY,JSON.stringify({st,dirty}),()=>{})}catch(e){}
+  try{haptic('medium');tg.sendData(p)}catch(e){}
+  setTimeout(()=>{st.sent=0;dirty=true;persist();status('Не получилось отправить отсюда. Закрой это окно и открой письмо кнопкой «Письмо Деду Морозу» внизу чата с ботом — оттуда оно точно дойдёт.')},2500);
+});
+
+const COLS=['#ff5a5f','#ffd166','#5ee37a','#5cc8ff','#ff8ad8'];
+const qp=(t,a,b,c)=>(1-t)**2*a+2*(1-t)*t*b+t*t*c;
+function garland(){
+  const svg=$('#gar');const w=Math.max(320,Math.round(svg.clientWidth||800));svg.setAttribute('viewBox',`0 0 ${w} 150`);
+  const n=Math.max(2,Math.round(w/300)),seg=w/n;let wire='',bulbs='',tin='',k=0;
+  for(let i=0;i<=n;i++){const x0=(i-.5)*seg,x1=x0+seg,cx=x0+seg/2,m=Math.round(seg/2.6);
+    for(let j=0;j<=m;j++){const t=j/m,x=qp(t,x0,cx,x1),y=qp(t,0,62,0),len=8+((j*7+i*3)%9),r=(((j*37+i*11)%54)-27)*Math.PI/180,col=j%3===0?'#e9eef3':(j%3===1?'#f3c34b':'#e0a92e');
+      tin+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.sin(r)*len).toFixed(1)}" y2="${(y+Math.cos(r)*len).toFixed(1)}" stroke="${col}"/>`}}
+  for(let i=0;i<n;i++){const x0=i*seg,x1=x0+seg,cx=x0+seg/2,cy=i%2?100:88;wire+=`M${x0.toFixed(1)} 4Q${cx.toFixed(1)} ${cy} ${x1.toFixed(1)} 4`;
+    const m=Math.max(4,Math.round(seg/44));
+    for(let j=1;j<m;j++){const t=j/m,x=qp(t,x0,cx,x1),y=qp(t,4,cy,4),c=k%COLS.length;
+      bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="glow" cy="11" r="19" fill="url(#gl${c})" style="animation-delay:-${((k*.53)%2.6).toFixed(2)}s"/><rect x="-3.2" y="-1" width="6.4" height="6" rx="1.4" fill="#34463e"/><ellipse cy="12" rx="6" ry="8.5" fill="${COLS[c]}"/><ellipse cx="-2" cy="9" rx="1.7" ry="3.2" fill="#fff" opacity=".6"/></g>`;k++}}
+  svg.innerHTML=`<defs>${COLS.map((c,i)=>`<radialGradient id="gl${i}"><stop offset="0" stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs><g stroke-width="1.7" stroke-linecap="round">${tin}</g><path d="${wire}" fill="none" stroke="#22332c" stroke-width="2.2"/>${bulbs}`;
+}
+const garRO=new ResizeObserver(()=>garland());garRO.observe($('#gar'));
+function decor(){
+  let s='',f='';
+  for(let i=0;i<60;i++){const a=(i*9301+49297)%233280/233280,b=(i*4271+1013)%9973/9973;s+=`<i style="left:${(a*100).toFixed(1)}%;top:${(18+b*52).toFixed(1)}%;opacity:${(.25+b*.6).toFixed(2)}"></i>`}
+  for(let i=0;i<36;i++){const a=(i*7919+104729)%233280/233280,b=(i*4271+1013)%9973/9973;f+=`<i style="left:${(a*100).toFixed(1)}%;--z:${(2+b*4).toFixed(1)}px;--o:${(.3+b*.5).toFixed(2)};--d:${(10+a*12).toFixed(1)}s;--dl:-${(b*22).toFixed(1)}s;--dx:${((a-.5)*90).toFixed(0)}px"></i>`}
+  $('#stars').innerHTML=s;$('#snow').innerHTML=f;
+}
+
+function apply(x){if(!x)return;st={...st,...x.st,items:clean(x.st.items)};dirty=!!x.dirty;fillInputs();renderBoard();status()}
+if(tg){try{tg.ready();tg.expand();if(v61){tg.setHeaderColor('#04121b');tg.setBackgroundColor('#0b2530')}}catch(e){}}
+let local=null;try{local=restore(localStorage.getItem(KEY))}catch(e){}
+apply(local);fillInputs();renderBoard();decor();status();
+if(CS){try{CS.getItem(KEY,(err,v)=>{const c=err?null:restore(v);if(c&&(c.st.edited||0)>((local&&local.st.edited)||0)&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT')apply(c)})}catch(e){}}
+}
+</script>
+</body>
+</html>
